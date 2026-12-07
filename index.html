@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0C">
+<title>Join the ride · Posse</title>
+<meta name="description" content="Group ride intercom for Android. Talk through your earbuds, hear when someone drops back.">
+<meta property="og:title" content="Join the ride on Posse">
+<meta property="og:description" content="Talk to the group through your earbuds. Hear when someone drops back. Free, Android.">
+<style>
+  :root { --asphalt:#0B0B0C; --tarmac:#17181A; --line:#2A2C30; --chalk:#F4F4F2; --body:#C9CBCF; --quiet:#A1A4AA; --dim:#5A5D63; --hivis:#E6FF2E; --amber:#FF9F1A; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--asphalt); color: var(--chalk); }
+  body { font: 16px/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .c { font-family: "Roboto Condensed", "Arial Narrow", sans-serif-condensed, Roboto, system-ui, sans-serif; text-transform: uppercase; }
+  main { max-width: 440px; margin: 0 auto; padding: 24px 20px 40px; display: flex; flex-direction: column; gap: 22px; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  .mark { font-weight: 900; font-size: 18px; letter-spacing: .06em; }
+  .label { font-weight: 700; font-size: 13px; letter-spacing: .15em; color: var(--quiet); }
+  .hivis { color: var(--hivis); }
+  h1 { margin: 6px 0 0; font-weight: 900; font-size: 56px; line-height: .9; }
+  p { margin: 0; color: var(--body); }
+  .card { display: flex; background: var(--tarmac); border-radius: 4px; overflow: hidden; }
+  .card .edge { width: 6px; background: var(--hivis); flex: none; }
+  .card .in { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 1; }
+  .card .t { font-weight: 800; font-size: 22px; }
+  .step { display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--line); padding-top: 18px; }
+  .num { font-weight: 900; font-size: 15px; letter-spacing: .15em; color: var(--quiet); }
+  .step h2 { margin: 0; font-weight: 800; font-size: 24px; line-height: 1.05; }
+  .btn { display: flex; align-items: center; justify-content: center; height: 64px; border-radius: 4px; text-decoration: none; font-weight: 900; font-size: 24px; letter-spacing: .04em; border: 0; cursor: pointer; width: 100%; }
+  .primary { background: var(--hivis); color: var(--asphalt); }
+  .outline { background: transparent; color: var(--chalk); border: 2px solid var(--chalk); font-size: 20px; height: 56px; }
+  .small { font-size: 14px; color: var(--quiet); }
+  .copy { background: none; border: 2px solid var(--line); color: var(--chalk); border-radius: 4px; height: 44px; padding: 0 14px; font-weight: 800; font-size: 14px; letter-spacing: .1em; cursor: pointer; flex: none; }
+  .notice { display: flex; background: var(--tarmac); border-radius: 4px; overflow: hidden; }
+  .notice .edge { width: 4px; background: var(--amber); flex: none; }
+  .notice .in { padding: 12px 14px; font-size: 14px; color: var(--body); }
+  .notice b { color: var(--chalk); }
+  ol { margin: 0; padding-left: 20px; color: var(--body); font-size: 14px; }
+  [hidden] { display: none !important; }
+  footer { font-size: 13px; color: var(--quiet); text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <header class="c"><span class="mark">Posse</span><span class="label">Group ride intercom</span></header>
+
+  <section>
+    <div class="label c hivis" id="who">Group ride intercom</div>
+    <h1 class="c" id="headline">Ride together</h1>
+  </section>
+  <p>Talk to the group through your earbuds. Hear when someone drops back. Free, no account, about two minutes to set up.</p>
+
+  <div class="card" id="group" hidden>
+    <div class="edge"></div>
+    <div class="in">
+      <div><div class="t c" id="code">Group</div><div class="small">Your group code</div></div>
+      <button class="copy c" id="copy" type="button">Copy</button>
+    </div>
+  </div>
+
+  <div class="notice" id="notandroid" hidden>
+    <div class="edge"></div>
+    <div class="in"><b>Posse is Android only for now.</b> Open this link on your Android phone.</div>
+  </div>
+
+  <section class="step">
+    <span class="num c">1 · Get the app</span>
+    <h2 class="c">Download Posse</h2>
+    <a class="btn primary c" id="dl" href="https://github.com/lolbuoy/posse/releases/latest/download/Posse.apk">Download Posse</a>
+    <div class="notice">
+      <div class="edge"></div>
+      <div class="in">
+        <b>Android will warn you.</b> Posse isn't on the Play Store, so Android asks before installing it.
+        <ol>
+          <li>Open the downloaded file.</li>
+          <li>If asked, allow your browser to install apps.</li>
+          <li>Tap <b>Install</b>. If Play Protect asks, tap <b>Install anyway</b>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="step2" hidden>
+    <span class="num c">2 · Join the group</span>
+    <h2 class="c">Come back here and tap</h2>
+    <a class="btn outline c" id="open" href="#">Open the ride in Posse</a>
+    <p class="small">Nothing happens? Open Posse yourself and type the code <b id="code2" class="c" style="color:var(--chalk)"></b>.</p>
+  </section>
+
+  <footer>No account, no phone number. Your location goes only to your group, only while the ride is on.</footer>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var from = (q.get('from') || '').slice(0, 20);
+  var ok = /^[A-HJKMNP-Z2-9]{8}$/.test(code);
+  var pretty = ok ? code.slice(0, 4) + '-' + code.slice(4) : '';
+  var android = /Android/i.test(navigator.userAgent);
+
+  if (ok) {
+    document.getElementById('who').textContent = from ? from + ' invited you' : "You're invited";
+    document.getElementById('headline').textContent = 'Join the ride';
+    document.title = (from ? from + ' invited you' : 'Join the ride') + ' · Posse';
+    document.getElementById('group').hidden = false;
+    document.getElementById('code').textContent = 'Group ' + pretty;
+    document.getElementById('code2').textContent = pretty;
+    document.getElementById('step2').hidden = false;
+    var path = 'join/' + code + (from ? '?from=' + encodeURIComponent(from) : '');
+    // Chrome on Android opens apps through intent: links; other browsers take the plain scheme.
+    var chrome = /Chrome\//.test(navigator.userAgent) && !/SamsungBrowser|Firefox|EdgA|OPR/.test(navigator.userAgent);
+    document.getElementById('open').href = chrome
+      ? 'intent://' + path + '#Intent;scheme=posse;package=app.convoy;end'
+      : 'posse://' + path;
+  }
+  if (!android) document.getElementById('notandroid').hidden = false;
+
+  function copyCode() {
+    if (!ok || !navigator.clipboard) return;
+    navigator.clipboard.writeText(pretty).catch(function () {});
+  }
+  var btn = document.getElementById('copy');
+  btn.addEventListener('click', function () { copyCode(); btn.textContent = 'Copied'; });
+  // Copy the code on download too, so it can be pasted if the Open button doesn't work.
+  document.getElementById('dl').addEventListener('click', copyCode);
+})();
+</script>
+</body>
+</html>
